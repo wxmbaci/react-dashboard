@@ -1,0 +1,24 @@
+// src/pages/base/Tabs.jsx
+import React, { useState } from "react";
+
+export default function TabsPage() {
+  const [active, setActive] = useState(0);
+  const tabs = ["Tab A", "Tab B", "Tab C"];
+  return (
+    <div className="p-4">
+      <h1 className="text-2xl font-bold mb-4">Tabs 示例</h1>
+      <div className="tabs mb-4">
+        {tabs.map((tab, idx) => (
+          <a
+            key={idx}
+            className={`tab tab-bordered ${active === idx ? "tab-active" : ""}`}
+            onClick={() => setActive(idx)}
+          >
+            {tab}
+          </a>
+        ))}
+      </div>
+      <div className="p-4 border rounded">当前选中: {tabs[active]}</div>
+    </div>
+  );
+}
